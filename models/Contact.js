@@ -1,20 +1,38 @@
 const mongoose = require("mongoose");
 
-const ContactSchema =
-  new mongoose.Schema({
+const contactSchema =
+new mongoose.Schema({
 
-    name: String,
+  name: {
 
-    email: String,
+    type: String,
 
-    message: String
+    required: true
 
-  }, {
-    timestamps: true
-  });
+  },
+
+  email: {
+
+    type: String,
+
+    required: true
+
+  },
+
+  message: {
+
+    type: String,
+
+    required: true
+
+  }
+
+}, {
+  timestamps: true
+});
 
 module.exports =
-  mongoose.model(
-    "Contact",
-    ContactSchema
-  );
+mongoose.model(
+  "Contact",
+  contactSchema
+);

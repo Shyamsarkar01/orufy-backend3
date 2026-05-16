@@ -8,13 +8,13 @@ require("dotenv").config();
 
 const app = express();
 
-
+/* Middleware */
 
 app.use(cors());
 
 app.use(express.json());
 
-
+/* MongoDB */
 
 mongoose.connect(process.env.MONGO_URI)
 
@@ -30,7 +30,7 @@ mongoose.connect(process.env.MONGO_URI)
 
 });
 
-
+/* Home Route */
 
 app.get("/", (req, res) => {
 
@@ -38,22 +38,25 @@ app.get("/", (req, res) => {
 
 });
 
+/* Routes */
+
 const productRoutes =
 require("./routes/productRoutes");
+
+const contactRoutes =
+require("./routes/contactRoutes");
 
 app.use(
   "/api/products",
   productRoutes
 );
 
-const contactRoutes =
-require("./routes/contactRoutes");
-
 app.use(
   "/api/contact",
   contactRoutes
 );
 
+/* PORT */
 
 const PORT =
 process.env.PORT || 5000;

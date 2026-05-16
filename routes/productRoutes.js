@@ -1,16 +1,15 @@
 const express = require("express");
-
 const router = express.Router();
 
-const Product =
-require("../models/Product");
+const Product = require("../models/Product");
+
+/* Get Products */
 
 router.get("/", async (req, res) => {
 
   try {
 
-    const products =
-    await Product.find();
+    const products = await Product.find();
 
     res.json(products);
 
@@ -21,16 +20,42 @@ router.get("/", async (req, res) => {
     });
 
   }
+
 });
+
+/* Add Product */
 
 router.post("/", async (req, res) => {
 
   try {
 
-    const product =
-    await Product.create(req.body);
+    const totalProducts =
+      await Product.countDocuments();
 
-    res.status(201).json(product);
+    const newProduct =
+      new Product({
+
+        productId:
+          "PROD-" + (totalProducts + 1),
+
+        title:
+          req.body.title,
+
+        description:
+          req.body.description,
+
+        price:
+          req.body.price,
+
+        image:
+          req.body.image
+
+      });
+
+    const savedProduct =
+      await newProduct.save();
+
+    res.status(201).json(savedProduct);
 
   } catch (error) {
 
@@ -39,29 +64,10 @@ router.post("/", async (req, res) => {
     });
 
   }
+
 });
 
-router.put("/:id", async (req, res) => {
-
-  try {
-
-    const updated =
-    await Product.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
-
-    res.json(updated);
-
-  } catch (error) {
-
-    res.status(500).json({
-      message: error.message
-    });
-
-  }
-});
+/* Delete Product */
 
 router.delete("/:id", async (req, res) => {
 
@@ -72,7 +78,7 @@ router.delete("/:id", async (req, res) => {
     );
 
     res.json({
-      message: "Deleted"
+      message: "Product Deleted"
     });
 
   } catch (error) {
@@ -82,6 +88,7 @@ router.delete("/:id", async (req, res) => {
     });
 
   }
+
 });
 
 module.exports = router;
